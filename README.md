@@ -2,7 +2,7 @@
 
 mugbya 软件与工具的统一入口页。纯静态、无构建步骤，任何静态托管（Nginx、COS 静态网站、GitHub Pages 等）把目录原样上传即可使用。
 
-- 入口页：`index.html`
+- 入口页：`index.html`（线上地址：https://mugbya.com）
 - 数据：`assets/tools.js`（**唯一的维护入口**）
 - 样式与渲染：`assets/styles.css` / `assets/app.js`
 - 部署配置：`deploy/nginx.conf`、`.github/workflows/deploy.yml`
@@ -78,12 +78,14 @@ RTP Stream Analyzer 的 Web 版与桌面版（RTPShark）合并为一张卡片�
 
 ### 1. 服务器准备
 
+先把 `mugbya.com` 和 `www.mugbya.com` 的 A 记录都指向这台服务器，然后：
+
 ```bash
 sudo mkdir -p /opt/mugbya-tool-web /etc/nginx/ssl
 sudo chown $(whoami) /opt/mugbya-tool-web
 ```
 
-把 `deploy/nginx.conf` 里的 `tools.mugbya.com` 换成你的域名，先只启用 80 的 server 块，复制到 `/etc/nginx/conf.d/`：
+站点域名是 `mugbya.com`，`www.mugbya.com` 会 301 跳转到主域。先只启用 80 的 server 块，复制到 `/etc/nginx/conf.d/`：
 
 ```bash
 sudo cp deploy/nginx.conf /etc/nginx/conf.d/mugbya-tool-web.conf
@@ -93,10 +95,10 @@ sudo nginx -t && sudo systemctl reload nginx
 ### 2. 签证书
 
 ```bash
-acme.sh --issue -d tools.mugbya.com -w /opt/mugbya-tool-web
-acme.sh --install-cert -d tools.mugbya.com \
-  --fullchain-file /etc/nginx/ssl/tools.mugbya.com.pem \
-  --key-file       /etc/nginx/ssl/tools.mugbya.com.key \
+acme.sh --issue -d mugbya.com -d www.mugbya.com -w /opt/mugbya-tool-web
+acme.sh --install-cert -d mugbya.com \
+  --fullchain-file /etc/nginx/ssl/mugbya.com.pem \
+  --key-file       /etc/nginx/ssl/mugbya.com.key \
   --reloadcmd      "nginx -s reload"
 ```
 
