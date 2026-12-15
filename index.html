@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>mugbya 工具箱 · 我做的软件与工具</title>
+    <meta
+      name="description"
+      content="mugbya 的软件与工具：RustyTube、FSLogAnalyzer、RTP Stream Analyzer（含桌面版 RTPShark）、License Server。官网或 GitHub 直接获取。"
+    />
+    <meta
+      name="keywords"
+      content="mugbya, RustyTube, FSLogAnalyzer, RTP Stream Analyzer, RTPShark, FreeSWITCH, VoIP, RTP, SIP, 抓包分析, 音视频分析, License Server, 软件授权管理"
+    />
+    <meta name="author" content="mugbya" />
+    <meta name="theme-color" content="#0a0c11" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="mugbya 工具箱 · 我做的软件与工具" />
+    <meta
+      property="og:description"
+      content="VoIP 排障、桌面工具与软件授权管理——一个入口，按需前往官网或 GitHub 获取。"
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261215c" />
+    <script src="assets/theme-init.js"></script>
+  </head>
+
+  <body>
+    <div class="page-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="mugbya 工具箱首页">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <span class="brand-text">
+            <strong>mugbya</strong>
+            <small>工具箱</small>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#tools">工具</a>
+          <a href="#about">关于</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="icon-btn github-btn"
+            href="https://github.com/mugbya"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="打开 mugbya 的 GitHub"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.9-1.33 2.74-1.05 2.74-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.79-4.58 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.15 10.15 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </a>
+
+          <button
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="切换浅色 / 深色主题"
+            title="切换主题"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> <span id="eyebrow-text">MUGBYA · TOOLBOX</span></p>
+
+          <h1>
+            <span id="hero-title-lead">做过的软件，</span>
+            <br />
+            <span class="accent" id="hero-title-accent">都在这里。</span>
+          </h1>
+
+          <p class="hero-intro" id="hero-intro">
+            从 RTP 抓包分析到桌面小工具，这里集中了我做过的软件。每个项目都可以在官网或
+            GitHub 直接获取。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tools">
+              查看全部工具
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a
+              class="btn btn-ghost"
+              id="hero-github"
+              href="https://github.com/mugbya"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub @mugbya
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="项目统计">
+            <div class="stat">
+              <strong id="stat-tools">—</strong>
+              <span>工具</span>
+            </div>
+            <div class="stat">
+              <strong id="stat-repos">—</strong>
+              <span>开源仓库</span>
+            </div>
+            <div class="stat">
+              <strong id="stat-directions">—</strong>
+              <span>个方向</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="快速入口">
+          <div class="panel-head">
+            <span class="panel-dot" aria-hidden="true"></span>
+            <span>快速入口</span>
+            <small>先从最常用的开始</small>
+          </div>
+          <ul class="quick-list" id="quick-list"></ul>
+          <div class="panel-foot">
+            <span id="hero-total">—</span> 个项目 · 持续维护中
+          </div>
+        </aside>
+      </section>
+
+      <section class="section container" id="tools">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">ALL TOOLS</p>
+            <h2>全部工具</h2>
+          </div>
+          <p class="section-desc">目前在做、也愿意分享的软件。官网和 GitHub 入口都在各自卡片上。</p>
+        </div>
+        <div class="featured-grid" id="tool-grid"></div>
+      </section>
+
+      <section class="section container" id="about">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">ABOUT</p>
+            <h2>关于</h2>
+          </div>
+          <p class="section-desc">一个入口，指向各个项目自己的官网和仓库。</p>
+        </div>
+
+        <div class="guide">
+          <div class="guide-item">
+            <span class="guide-num">01</span>
+            <h3>获取方式</h3>
+            <p>官网或 GitHub Releases 直接下载。本站不托管安装包，只负责指路。</p>
+          </div>
+          <div class="guide-item">
+            <span class="guide-num">02</span>
+            <h3>问题反馈</h3>
+            <p>使用中遇到问题，可以在对应项目的 GitHub 仓库提交 Issue。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">m</span>
+          <div>
+            <strong>mugbya 工具箱</strong>
+            <p>把做过的软件放在一个入口里。</p>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a id="footer-github" href="https://github.com/mugbya" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a id="footer-repo" href="https://github.com/mugbya/mugbya-tool-web" target="_blank" rel="noopener noreferrer">页面源码</a>
+          <a href="#top">返回顶部</a>
+        </div>
+
+        <div class="footer-meta">
+          <p>© <span id="footer-year">2026</span> mugbya · 最近更新 <span id="footer-updated">—</span></p>
+          <p>本站不托管安装包；下载请前往产品官网或 GitHub Releases。</p>
+        </div>
+      </div>
+    </footer>
+
+    <noscript>
+      <div class="noscript-note">工具列表由 JavaScript 渲染，请启用 JavaScript 后查看。</div>
+    </noscript>
+
+    <script src="assets/tools.js?v=20261215c"></script>
+    <script src="assets/app.js?v=20261215c"></script>
+  </body>
+</html>
