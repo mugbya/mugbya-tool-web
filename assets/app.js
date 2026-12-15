@@ -101,11 +101,6 @@
       .join("");
   }
 
-  function primaryHref(tool) {
-    var links = tool.links || [];
-    return links.length ? links[0].href : "#tools";
-  }
-
   /* ------------------------------------------------------------------------
      渲染
      ------------------------------------------------------------------------ */
@@ -116,9 +111,6 @@
     var repo = site.repo || github;
 
     setText("eyebrow-text", site.eyebrow || "MUGBYA · TOOLBOX");
-    setText("hero-title-lead", site.titleLead || "做过的软件，");
-    setText("hero-title-accent", site.titleAccent || "都在这里。");
-    setText("hero-intro", site.intro || "");
     setText("footer-updated", site.updated || "—");
     setText("footer-year", new Date().getFullYear());
 
@@ -136,46 +128,23 @@
       });
     }).length;
 
-    var directions = DATA.categories.filter(function (category) {
+    var activeCategories = DATA.categories.filter(function (category) {
       return DATA.tools.some(function (tool) {
         return tool.category === category.id;
       });
-    }).length;
+    });
 
     setText("stat-tools", DATA.tools.length);
     setText("stat-repos", repoCount);
-    setText("stat-directions", directions);
-    setText("hero-total", DATA.tools.length);
-  }
-
-  function renderQuickList() {
-    var list = document.getElementById("quick-list");
-    if (!list) return;
-
-    var featured = DATA.tools.filter(function (tool) {
-      return tool.featured;
-    });
-
-    list.innerHTML = featured
-      .map(function (tool, index) {
-        var number = String(index + 1).padStart(2, "0");
-        return (
-          '<li><a href="' +
-          escapeHtml(primaryHref(tool)) +
-          '" target="_blank" rel="noopener noreferrer">' +
-          '<span class="quick-index">' +
-          number +
-          "</span>" +
-          "<span class=\"quick-copy\"><strong>" +
-          escapeHtml(tool.name) +
-          "</strong><small>" +
-          escapeHtml(tool.subtitle) +
-          "</small></span>" +
-          '<span class="quick-arrow" aria-hidden="true">↗</span>' +
-          "</a></li>"
-        );
-      })
-      .join("");
+    setText("stat-directions", activeCategories.length);
+    setText(
+      "footer-directions",
+      activeCategories
+        .map(function (category) {
+          return category.label;
+        })
+        .join(" · ")
+    );
   }
 
   function toolCard(tool, index) {
@@ -187,8 +156,6 @@
     return (
       '<article class="featured-card reveal" style="--accent:' +
       escapeHtml(tool.accent || "#8b5cf6") +
-      ";--i:" +
-      index +
       '">' +
       '<span class="featured-index" aria-hidden="true">' +
       number +
@@ -256,6 +223,10 @@
 
     function syncMeta(theme) {
       if (meta) meta.setAttribute("content", theme === "light" ? "#f6f7fb" : "#0a0c11");
+      toggle.setAttribute(
+        "aria-label",
+        theme === "light" ? "切换为深色主题" : "切换为浅色主题"
+      );
     }
 
     syncMeta(document.documentElement.dataset.theme || "dark");
@@ -270,10 +241,6 @@
         /* 忽略 localStorage 失败 */
       }
       syncMeta(next);
-      toggle.setAttribute(
-        "aria-label",
-        next === "light" ? "切换为深色主题" : "切换为浅色主题"
-      );
     });
   }
 
@@ -282,8 +249,6 @@
     if (grid) {
       grid.innerHTML = '<p class="load-error">' + escapeHtml(message) + "</p>";
     }
-    var quick = document.getElementById("quick-list");
-    if (quick) quick.innerHTML = "";
   }
 
   function init() {
@@ -293,7 +258,6 @@
     }
 
     renderShell();
-    renderQuickList();
     renderTools();
     bindTheme();
   }

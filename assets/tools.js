@@ -13,7 +13,6 @@
    - category      对应下方 categories 里的 id
    - status        状态 key，见 assets/app.js 里的 STATUS 映射
    - statusLabel   可选，覆盖默认状态文案
-   - featured      true = 出现在首屏「快速入口」
    - icon          assets/app.js 里的图标 key
    - accent        卡片强调色（十六进制）
    - tags          技术栈 / 关键词（最多显示 5 个）
@@ -28,13 +27,8 @@ window.MUGBYA = {
     brand: "mugbya",
     name: "mugbya 工具箱",
     eyebrow: "MUGBYA · TOOLBOX",
-    titleLead: "做过的软件，",
-    titleAccent: "都在这里。",
-    intro:
-      "从 RTP 抓包分析到桌面小工具，这里集中了我做过的软件。每个项目都可以在官网或 GitHub 直接获取。",
     github: "https://github.com/mugbya",
     repo: "https://github.com/mugbya/mugbya-tool-web",
-    since: "2017",
     updated: "2026-12-15"
   },
 
@@ -54,7 +48,6 @@ window.MUGBYA = {
         "粘贴网页链接或 m3u8，自动解析分片、并发下载，再用内置 ffmpeg 合并成一个文件。支持批量选集、代理与 TLS 跳过，全程本地运行。",
       category: "desktop",
       status: "live",
-      featured: true,
       icon: "download",
       accent: "#8b5cf6",
       tags: ["Tauri", "视频下载", "m3u8", "ffmpeg"],
@@ -72,7 +65,6 @@ window.MUGBYA = {
         "导入 FreeSWITCH 日志，自动重建通话：区分呼叫中心与点对点、还原振铃/抢接/放弃、解码主叫设备信息。支持筛选、CSV 导出，以及队列成员与坐席状态时间线。",
       category: "voip",
       status: "live",
-      featured: true,
       icon: "logs",
       accent: "#22d3ee",
       tags: ["Tauri", "FreeSWITCH", "呼叫中心", "日志分析"],
@@ -90,7 +82,6 @@ window.MUGBYA = {
         "Web 版上传 1~3 份 pcap/pcapng 即可分析；桌面版 RTPShark 不用装 Python，拖入抓包就能用。两端支持通话完整性、延迟、抖动、丢包、单通、转码与音画异常检测，还能重建音频/视频回放。",
       category: "voip",
       status: "live",
-      featured: true,
       icon: "wave",
       accent: "#34d399",
       tags: ["Flask", "Tauri", "pcap", "RTP", "音视频"],
@@ -114,7 +105,6 @@ window.MUGBYA = {
       category: "infra",
       status: "infra",
       statusLabel: "基础设施",
-      featured: true,
       icon: "key",
       accent: "#a78bfa",
       tags: ["Python", "SQLite", "RSA", "JWT", "授权管理"],

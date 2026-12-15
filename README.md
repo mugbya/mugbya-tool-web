@@ -9,11 +9,12 @@ mugbya 软件与工具的统一入口页。纯静态、无构建步骤，任何�
 
 ## 页面能力
 
-- 首屏介绍、快速入口与项目统计
+- 首屏标题、项目统计，以及「查看全部工具 / GitHub」两个入口
 - 单一「全部工具」区，所有项目用大卡片展示
 - 每张卡片带官网 / GitHub / Releases 入口
 - 深色 / 浅色主题切换（记住本机选择）
 - 响应式布局，手机、平板、桌面都能用
+- 分享到微信 / Slack / X 时带预览图（`assets/og-cover.png`，1200×630）
 - 无外部 CDN、无第三方脚本，页面不托管任何安装包
 
 ## 本地预览
@@ -39,7 +40,6 @@ python3 -m http.server 8080
   description: "2~3 句介绍",
   category: "desktop",           // categories 里的 id
   status: "live",                // live / oss / infra
-  featured: true,                // true = 出现在首屏「快速入口」
   icon: "download",              // app.js 里的图标 key
   accent: "#8b5cf6",             // 卡片强调色
   tags: ["Tauri", "工具"],        // 最多显示 5 个
@@ -126,6 +126,7 @@ mugbya-tool-web/
 │   ├── tools.js               # 工具数据（唯一维护入口）
 │   ├── app.js                 # 渲染、主题切换
 │   ├── styles.css             # 样式（深/浅主题、响应式）
+│   ├── og-cover.png           # 社交分享封面图（1200×630）
 │   ├── theme-init.js          # 首屏恢复主题，避免闪烁
 │   └── favicon.svg
 ├── deploy/
@@ -134,7 +135,9 @@ mugbya-tool-web/
 └── README.md
 ```
 
-> `index.html` 里的 CSS / JS 带了 `?v=20261215c` 版本号。修改 `styles.css` 或 `app.js` 后，把这三处版本号一起改掉，避免浏览器继续使用旧缓存。`tools.js` 在 Nginx 配置里单独设为 `no-cache`，改工具数据不需要动版本号。
+> `index.html` 里的 CSS / JS 带了 `?v=20261215g` 版本号。修改 `styles.css` 或 `app.js` 后，把这些版本号（含 `og:image` 上的 `?v=`）一起改掉，避免浏览器和社交平台继续使用旧缓存。`tools.js` 在 Nginx 配置里单独设为 `no-cache`，改工具数据不需要动版本号。
+>
+> 换了标题 / 文案导致分享卡需要重做时，重新生成 1200×630 的 `assets/og-cover.png`，并同步改上面那组版本号。
 
 ## 说明
 
